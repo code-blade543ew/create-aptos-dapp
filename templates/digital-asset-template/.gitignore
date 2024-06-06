@@ -1,6 +1,7 @@
 # Aptos related files
 .aptos
 .env
+move/build
 
 # Logs
 logs
