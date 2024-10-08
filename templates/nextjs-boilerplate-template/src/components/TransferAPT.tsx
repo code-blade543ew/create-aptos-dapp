@@ -60,7 +60,9 @@ export function TransferAPT() {
       const executedTransaction = await aptosClient().waitForTransaction({
         transactionHash: committedTransaction.hash,
       });
-      queryClient.invalidateQueries();
+      queryClient.invalidateQueries({
+        queryKey: ["apt-balance", account?.address],
+      });
       toast({
         title: "Success",
         description: `Transaction succeeded, hash: ${executedTransaction.hash}`,
